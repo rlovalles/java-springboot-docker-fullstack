@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Locale;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:4200")
+@CrossOrigin(origins = "http://localhost:4200")
 public class WelcomeMessageController {
     @GetMapping("/welcome")
     public ResponseEntity<String> welcome(@RequestParam("lang") String lang) {
