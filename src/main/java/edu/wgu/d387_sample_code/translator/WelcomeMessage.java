@@ -12,7 +12,7 @@ public class WelcomeMessage implements Runnable {
     }
 
     public String getWelcomeMessage() {
-        ResourceBundle bundle = ResourceBundle.getBundle("translation", locale);
+        ResourceBundle bundle = ResourceBundle.getBundle("welcome", locale);
         return bundle.getString("welcome");
     }
 
