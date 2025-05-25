@@ -1,0 +1,11 @@
+Task C3: Describe how you would deploy the current multithreaded Spring application to the cloud.
+Include the name of the cloud service provider you would use.
+
+To deploy my multithreaded Spring Boot app to the cloud, I’d use Microsoft Azure.
+I’d start by creating a free Azure account if I didn’t have one already, and then install the Azure
+CLI so I can manage everything from the terminal. After logging in with az login, I’d create a resource
+group to keep everything organized. Next, I’d set up an Azure Container Registry (ACR) where my Docker image would live.
+Once that’s ready, I’d log in to the registry and tag my Docker image with the ACR path. Then I’d push the image
+to Azure using docker push. After that, I’d create an App Service Plan with Linux support and set up a Web App to
+run the container. The last step would be pointing the Web App to my image in ACR so Azure knows what to run.
+Once that’s done, I could launch the app in the browser and it’d be live in the cloud.
