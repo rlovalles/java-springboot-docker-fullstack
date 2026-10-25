@@ -1,25 +1,34 @@
-# Landon Hotel — Full-Stack Booking App
+# Landon Hotel: Full-Stack Booking App
 
-A full-stack hotel booking application built with Angular and Java/Spring Boot, containerized with Docker.
-
-## Tech Stack
-- **Frontend:** Angular, TypeScript
-- **Backend:** Java, Spring Boot, Hibernate
-- **Deployment:** Docker
+A hotel reservation app with an Angular front end and a Spring Boot back end, packaged in a single Docker image. Built for my WGU coursework from a starter template.
 
 ## Features
-- Room reservation system with check-in/check-out functionality
-- Bilingual support (English & French)
-- Multithreaded request handling
-- REST API connecting front end to back end
-- Consistent deployment via Docker container
+
+- Search rooms by check-in and check-out date and make reservations
+- English and French welcome messages, each loaded from a resource bundle on its own thread
+- Room prices shown in U.S. dollars, Canadian dollars, and euros
+- Time for a live presentation converted and shown in ET, MT, and UTC
+- REST API with an in-memory H2 database
+- Docker image that runs the whole app in one container
+
+## Tech Stack
+
+- **Frontend:** Angular, TypeScript
+- **Backend:** Java 17, Spring Boot 2.7, Spring Data JPA, H2
+- **Deployment:** Docker
 
 ## How to Run
-1. Clone this repository
-2. Open the project in IntelliJ
-3. Build the Docker image: `docker build -t d387-sample-code .`
-4. Run the container: `docker run -d --name landon -p 8080:8080 d387-sample-code`
-5. Open your browser at `http://localhost:8080`
 
-## What I Learned
-The biggest technical challenge was getting Docker networking configured correctly so the containerized Spring Boot backend could communicate reliably across service boundaries. Working through that, along with the UTC offset logic for the bilingual time zone display, solidified my understanding of how deployment environment decisions affect application behavior.
+1. Clone this repo
+2. Install the front end packages: cd src/main/UI, run npm install, then cd ../../..
+3. Build the jar: .\mvnw clean package -DskipTests
+3. Build the image: docker build -t landon-hotel .
+4. Run it: docker run -d --name landon-hotel -p 8080:8080 landon-hotel
+5. Open http://localhost:8080
+
+## Screenshots
+
+## Screenshots
+
+![Running in Docker, with welcome messages on separate threads](screenshots/docker-landon-hotel.png)
+![Room prices in three currencies](screenshots/landon-hotel-checkin-checkout.png)
