@@ -28,7 +28,5 @@ A hotel reservation app with an Angular front end and a Spring Boot back end, pa
 
 ## Screenshots
 
-## Screenshots
-
 ![Running in Docker, with welcome messages on separate threads](screenshots/docker-landon-hotel.png)
 ![Room prices in three currencies](screenshots/landon-hotel-checkin-checkout.png)
